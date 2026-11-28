@@ -72,3 +72,50 @@ Ya, ini memang perintah yang sama. Roketnya juga sama. Bedanya cuma sudut pandan
 ---
 
 Dibuat dengan Bash, sedikit akal sehat, dan imajinasi yang seharusnya sedang tidur siang.
+
+<style>
+pre.env-oren-code {
+  position: relative;
+  padding-top: 2.8rem;
+}
+.env-oren-copy {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  border: 1px solid #d97706;
+  border-radius: .4rem;
+  padding: .3rem .65rem;
+  background: #fff7ed;
+  color: #9a3412;
+  font: 600 .8rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.env-oren-copy:hover { background: #ffedd5; }
+.env-oren-copy:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('pre').forEach(function (block) {
+    var code = block.querySelector('code');
+    if (!code) return;
+    block.classList.add('env-oren-code');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'env-oren-copy';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Salin kode ke clipboard');
+    button.addEventListener('click', async function () {
+      var text = code.textContent.replace(/\n$/, '');
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Tersalin!';
+      } catch (error) {
+        button.textContent = 'Gagal menyalin';
+      }
+      window.setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+    });
+    block.appendChild(button);
+  });
+});
+</script>
