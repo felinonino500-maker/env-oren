@@ -4,13 +4,13 @@ title: env-oren — variabel liar, kucing siaga
 
 # Selamat datang di `env-oren`
 
-## Gudang variabel Linux yang dijaga kucing pakai helm luar angkasa
+## Gudang variabel Linux yang dijaga kucing operator terminal
 
-Pernah punya environment variable yang kabur dari terminal, sembunyi di balik kulkas, lalu minta jadi astronot? Kami juga tidak. Tapi sekarang ada `env-oren`: skrip Linux kecil buat menyimpan variable, bikin `.env` dan `.env.sample`, serta memasang dirinya dengan `curl`. Karena bahkan variable butuh rumah. 🐈‍⬛
+Pernah punya environment variable yang kabur dari terminal, sembunyi di balik kulkas, lalu minta jadi astronot? Kami juga tidak. Tapi sekarang ada `env-oren`: skrip Linux kecil buat menyimpan variable, bikin `.env` dan `.env.sample`, serta memasang dirinya dengan `curl`. Karena bahkan variable butuh rumah.
 
-![Kucing oren berseragam operator terminal menjaga variable seperti harta karun]({{ site.baseurl }}/images/oren-terminal-cat.png)
+![Foto sinematik kucing oren sungguhan berjaga di samping terminal retro dalam bengkel bercahaya hangat]({{ site.baseurl }}/images/oren-terminal-cat.png)
 
-> **Peringatan ilmiah:** Kucing pada gambar tidak benar-benar mengerti Bash. Ia hanya terlihat sangat yakin.
+> **Peringatan ilmiah:** Kucing di foto tidak benar-benar mengerti Bash. Ia hanya terlihat sangat yakin, dengan pencahayaan film 35 mm.
 
 ## Apa yang dikerjakan si oren?
 
@@ -41,9 +41,9 @@ File konfigurasi global diberi permission `600`. Meski begitu, jangan commit fil
 env-oren init API_URL API_TOKEN DEBUG
 ```
 
-Perintah ini membuat `.env` dan `.env.sample` kalau belum ada. Masukkan nilai sungguhan ke `.env`; bagikan template kosongnya lewat `.env.sample`. File lama tidak akan ditimpa—penguin sudah cukup bingung tanpa kehilangan dokumen.
+Perintah ini membuat `.env` dan `.env.sample` kalau belum ada. Masukkan nilai sungguhan ke `.env`; bagikan template kosongnya lewat `.env.sample`. File lama tidak akan ditimpa—kucing saja sudah bingung melihat tumpukan kertas itu.
 
-![Penguin kantor kewalahan membawa berkas env sementara kucing menunjukkan laci aman]({{ site.baseurl }}/images/env-file-penguin.png)
+![Foto sinematik kucing oren menginspeksi tumpukan berkas kosong di meja bengkel]({{ site.baseurl }}/images/env-file-penguin.png)
 
 ## Instalasi: roket pisang mode `curl`
 
@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/felinonino500-maker/env-oren/main/i
 
 Ya, ini memang perintah yang sama. Roketnya juga sama. Bedanya cuma sudut pandang.
 
-![Roket berbentuk pisang melesat dari terminal dengan kucing dan penguin sebagai kru]({{ site.baseurl }}/images/curl-banana-rocket.png)
+![Foto sinematik kucing oren mengawasi roket mainan berbentuk pisang di atas meja terminal]({{ site.baseurl }}/images/curl-banana-rocket.png)
 
 ## Hukum alam env-oren
 
