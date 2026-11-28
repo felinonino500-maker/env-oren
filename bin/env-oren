@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/env-oren"
+ENV_FILE="$APP_DIR/.env"
+
+usage() {
+  cat <<'USAGE'
+env-oren — kelola environment variable dan file .env
+
+Perintah:
+  env-oren set KEY VALUE       Simpan variable di ~/.config/env-oren/.env
+  env-oren load [FILE]         Muat variable dari file ke proses shell saat ini
+  env-oren init [KEY ...]      Buat .env dan .env.sample di direktori saat ini
+  env-oren path                Tampilkan lokasi file .env persisten
+  env-oren help                Tampilkan bantuan
+
+Setelah 'set', jalankan: source ~/.config/env-oren/.env
+Untuk otomatis memuat saat login, installer menambahkan source aman ke ~/.bashrc.
+USAGE
+}
+
+valid_key() { [[ "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; }
+
+case "${1:-help}" in
+  set)
+    [[ $# -eq 3 ]] || { echo "Penggunaan: env-oren set KEY VALUE" >&2; exit 2; }
+    key=$2 value=$3
+    valid_key "$key" || { echo "Nama variable tidak valid: $key" >&2; exit 2; }
+    mkdir -p "$APP_DIR"
+    touch "$ENV_FILE"
+    chmod 600 "$ENV_FILE"
+    tmp=$(mktemp "$APP_DIR/.env.XXXXXX")
+    awk -F= -v key="$key" '$1 != key { print }' "$ENV_FILE" > "$tmp"
+    printf '%s=%q\n' "$key" "$value" >> "$tmp"
+    chmod 600 "$tmp"
+    mv "$tmp" "$ENV_FILE"
+    echo "Tersimpan: $key di $ENV_FILE"
+    echo "Agar aktif di shell ini: source '$ENV_FILE'"
+    ;;
+  load)
+    file=${2:-$ENV_FILE}
+    [[ -f "$file" ]] || { echo "File tidak ditemukan: $file" >&2; exit 1; }
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      [[ -z "$line" || "$line" == \\#* ]] && continue
+      [[ "$line" == *=* ]] || continue
+      key=${line%%=*}; value=${line#*=}
+      valid_key "$key" || { echo "Lewati nama variable tidak valid: $key" >&2; continue; }
+      # Nilai ditulis memakai format shell-escaped oleh perintah set.
+      eval "export $key=$value"
+    done < "$file"
+    echo "Variable dari $file dimuat ke proses env-oren."
+    ;;
+  init)
+    [[ ! -e .env && ! -e .env.sample ]] || { echo ".env atau .env.sample sudah ada; tidak ditimpa." >&2; exit 1; }
+    : > .env
+    : > .env.sample
+    chmod 600 .env
+    shift
+    for key in "$@"; do
+      valid_key "$key" || { echo "Nama variable tidak valid: $key" >&2; exit 2; }
+      printf '%s=\n' "$key" >> .env
+      printf '%s=\n' "$key" >> .env.sample
+    done
+    echo "Dibuat: $(pwd)/.env dan $(pwd)/.env.sample"
+    ;;
+  path) printf '%s\n' "$ENV_FILE" ;;
+  help|-h|--help) usage ;;
+  *) echo "Perintah tidak dikenal: $1" >&2; usage >&2; exit 2 ;;
+esac
