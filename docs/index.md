@@ -66,6 +66,7 @@ Ya, ini memang perintah yang sama. Roketnya juga sama. Bedanya cuma sudut pandan
 
 - [Lihat source code di GitHub](https://github.com/felinonino500-maker/env-oren)
 - [Baca README](https://github.com/felinonino500-maker/env-oren#readme)
+- [Tonton video di YouTube](https://youtu.be/hxtStF8QWhM?si=ckOlD5zrIfn-U8sz)
 - [Laporkan bug atau tingkah laku penguin](https://github.com/felinonino500-maker/env-oren/issues)
 
 ---
